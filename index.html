@@ -12,13 +12,10 @@
     </style>
     <script>
         function updateLinks() {
-            const toUpdate = document.querySelectorAll(".updCandidate");
-            toUpdate.forEach(area => {
-                area.querySelectorAll(".w").forEach(link => {
-                    link.addEventListener("click", event => {
-                        event.preventDefault();
-                        show(link.getAttribute("href"))
-                    })
+            area.querySelectorAll(".w").forEach(link => {
+                link.addEventListener("click", event => {
+                    event.preventDefault();
+                    show(link.getAttribute("href"))
                 })
             })
         }
@@ -37,8 +34,8 @@
 </head>
 
 <body onLoad="show('home')">
-    <h1 class="updCandidate"><a href="home" class="w invis_link">Comment retirer putain de cuckroach du lavomatique portable?</a></h1>
-    <nav class="updCandidate">
+    <h1><a href="home" class="w invis_link">Comment retirer putain de cuckroach du lavomatique portable?</a></h1>
+    <nav>
         <a class="w" href="">Achievements</a>
         •
         <a class="w" href="photos">Photos</a>
@@ -51,12 +48,12 @@
         •
         <a class="w" href="blog">Blog</a>
         •
-        <a href="nowicantgotoamerica.com">Politique</a>
+        <a href="https://nowicantgotoamerica.com">Politique</a>
         •
         <a href="./index.html#a_obseques">Obscèques</a>
     </nav>
 
-    <main class="updCandidate" id="main"></main>
+    <main id="main"></main>
 
     <template id="t_blog">
         <script>
@@ -137,7 +134,7 @@
                     element.disabled = true;
                     checkedCount++;
                     if (checkedCount >= document.querySelectorAll('input[type="checkbox"].o_element').length) {
-                        document.getElementById("o_content").innerHTML = '<h3>Félicitaions!</h3><br><a class="w" href=obsceques">Jouer au successeur AAA Obscèques II</a>'
+                        document.getElementById("o_content").innerHTML = '<h3>Félicitaions!</h3><br><a class="w" href="obsceques">Jouer au successeur AAA Obscèques II</a>'
                     }
                 }
 

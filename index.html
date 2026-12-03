@@ -1,184 +1,198 @@
 <!doctype html>
 <html>
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <style>
-      .invis_link {
-        color: inherit;
-        text-decoration: none;
-      }
+        .invis_link {
+            color: inherit;
+            text-decoration: none;
+        }
     </style>
     <script>
-
-      function updateLinks() {
-        const toUpdate = document.querySelectorAll(".updCandidate");
-        toUpdate.forEach(area => {
-          area.querySelectorAll(".w").forEach(link => {
-            link.addEventListener("click", event => {
-              event.preventDefault();
-              show(link.getAttribute("href"))
+        function updateLinks() {
+            const toUpdate = document.querySelectorAll(".updCandidate");
+            toUpdate.forEach(area => {
+                area.querySelectorAll(".w").forEach(link => {
+                    link.addEventListener("click", event => {
+                        event.preventDefault();
+                        show(link.getAttribute("href"))
+                    })
+                })
             })
-          })  
-        })
-      }
-      
-      function show(page) {
-        const main = document.getElementById("main")
-        let newPage = document.getElementById("t_404")
-        const template = document.getElementById(`t_${page}`);
-        if (template) {
-          newPage = template;
         }
-        main.replaceChildren(newPage.content.cloneNode(true));
-        updateLinks()
-      }
+
+        function show(page) {
+            const main = document.getElementById("main")
+            let newPage = document.getElementById("t_404")
+            const template = document.getElementById(`t_${page}`);
+            if (template) {
+                newPage = template;
+            }
+            main.replaceChildren(newPage.content.cloneNode(true));
+            updateLinks()
+        }
     </script>
-  </head>
-  <body onLoad="show('home')">
+</head>
+
+<body onLoad="show('home')">
     <h1 class="updCandidate"><a href="home" class="w invis_link">Comment retirer putain de cuckroach du lavomatique portable?</a></h1>
     <nav class="updCandidate">
-      <a class="w" href="">Achievements</a>
-      •
-      <a class="w" href="photos">Photos</a>
-      •
-      <a href="https://pastafari.fr">Reli</a><a href="https://www.spaghettimonster.org/">gion</a>
-      •
-      <a class="w" href="">eShop</a>
-      •
-      <a href="./index.html#a_cours">Cours</a>
-      •
-      <a class="w" href="blog">Blog</a>
-      •
-      <a class="w" href="">Politique</a>
-      •
-      <a href="./index.html#a_obseques">Obscèques</a>
+        <a class="w" href="">Achievements</a>
+        •
+        <a class="w" href="photos">Photos</a>
+        •
+        <a href="https://pastafari.fr">Reli</a><a href="https://www.spaghettimonster.org/">gion</a>
+        •
+        <a class="w" href="">eShop</a>
+        •
+        <a href="./index.html#a_cours">Cours</a>
+        •
+        <a class="w" href="blog">Blog</a>
+        •
+        <a class="w" href="">Politique</a>
+        •
+        <a href="./index.html#a_obseques">Obscèques</a>
     </nav>
-    
+
     <main class="updCandidate" id="main"></main>
-    
+
     <template id="t_blog">
-      <script>
-        let i = 0
-        function b_show() {
-          const target = i + 25
-          const content = document.getElementById("b_content");
-          for (; i < target; i++) {
-              const random = Math.floor(Math.random() * 90);
-              let text = "Je sais toujours pas comment le retirer"
-              if (random == 1) {
-                text = "Il est écrit dans la légende que seul Link peut vaincre Ganon"
-              }
-              const day = Math.floor(Date.now() / 86400000) - 6339 - i;
-              const htmlString = `
+        <script>
+            let i = 0
+
+            function b_show() {
+                const target = i + 25
+                const content = document.getElementById("b_content");
+                for (; i < target; i++) {
+                    const random = Math.floor(Math.random() * 90);
+                    let text = "Je sais toujours pas comment le retirer"
+                    if (random == 1) {
+                        text = "Il est écrit dans la légende que seul Link peut vaincre Ganon"
+                    }
+                    const day = Math.floor(Date.now() / 86400000) - 6339 - i;
+                    const htmlString = `
   <div style="display: flex; align-items: center; gap: 16px;"><img src="https://picsum.photos/seed/${random}/50" alt="Thumbnail"><div><h4 style="margin: 0 0 4px 0;">It's still there</h4><p style="margin: 0;">Jour ${day} – ${text}</p></div></div>
 <br>`;
-            content.insertAdjacentHTML('beforeend', htmlString);
+                    content.insertAdjacentHTML('beforeend', htmlString);
 
-          }
-        }
-      </script>
-      <h2>Blog</h2>
-      <div id="b_content"></div>
-      <button onClick="b_show()">Afficher plus</button>
-      <script>b_show()</script>
+                }
+            }
+        </script>
+        <h2>Blog</h2>
+        <div id="b_content"></div>
+        <button onClick="b_show()">Afficher plus</button>
+        <script>
+            b_show()
+        </script>
     </template>
-    <template id="t_non"><h2>Non</h2></template>
+    <template id="t_non">
+        <h2>Non</h2>
+    </template>
     <template id="t_photos">
-      <script>
-        function p_new() {
-          const random = Math.floor(Math.random() * 13);
-          const blur = Number(document.getElementById("photo_ia").value);
-          const isChecked = document.getElementById("photo_iv").checked;
+        <script>
+            function p_new() {
+                const random = Math.floor(Math.random() * 13);
+                const blur = Number(document.getElementById("photo_ia").value);
+                const isChecked = document.getElementById("photo_iv").checked;
 
-          const params = [blur && `blur=${blur}`, isChecked && "grayscale"].filter(Boolean);
-          const param_start = params.length ? "?" : "";
-          const param_content = params.join("&");
-          document.getElementById("photo_main").src =
-            `https://picsum.photos/seed/${random}/350/200${param_start}${param_content}`;
-        }
-      </script>
-      <h2>Album de vacances</h2>
-      <img id="photo_main" src="https://picsum.photos/350/200" />
-      <br />
-      <button onClick="p_new()">non je l'aime pas celle-là</button>
-      <details>
-        <summary>Options opinionnées</summary>
-        <label for="photo_iv">Vieux</label>
-        <input id="photo_iv" type="checkbox" />
+                const params = [blur && `blur=${blur}`, isChecked && "grayscale"].filter(Boolean);
+                const param_start = params.length ? "?" : "";
+                const param_content = params.join("&");
+                document.getElementById("photo_main").src =
+                    `https://picsum.photos/seed/${random}/350/200${param_start}${param_content}`;
+            }
+        </script>
+        <h2>Album de vacances</h2>
+        <img id="photo_main" src="https://picsum.photos/350/200" />
         <br />
-        <label for="photo_ia">Alcool</label>
-        <input
-          id="photo_ia"
-          type="range"
-          min="0"
-          max="10"
-          step="3"
-          value="0"
-        />
-      </details>
+        <button onClick="p_new()">non je l'aime pas celle-là</button>
+        <details>
+            <summary>Options opinionnées</summary>
+            <label for="photo_iv">Vieux</label>
+            <input id="photo_iv" type="checkbox" />
+            <br />
+            <label for="photo_ia">Alcool</label>
+            <input id="photo_ia" type="range" min="0" max="10" step="3" value="0" />
+        </details>
     </template>
     <template id="t_home">
-      <div id="cours">
-        <h2 id="a_cours">Méthodologie de français:</h2>
-        <ul>
-          <li><a class="w" href="non">Commentaire littéraire</a></li>
-          <li><a class="w" href="non">Dissertation</a></li>
-          <li><a class="w" href="">Lavomatique</a></li>
-        </ul>
-        <p>Voir aussi: </p><a class="w" href="">architecture</a>
-      </div>
-      <div id="a_obseques">
-        <script>
-          let patesIndex = 0;
-          const plist = ["Pâtes","Pasta","Nuddelen","Pasto","Nudeln","Makarona","Makaron","Makarna","Macarão","Tjestenina","Těstoviny","Tészta","ζυμαρικά","Massa","макаронные изделия","מאַקאַראָנען","意大利面","パスタ","파스타","mỳ ống","ခေါက်ဆွဲ","पास्ता","معكرونة","פסטה","Taliya","Baasto","Semacam spageti","Rimurapa"]
+        <div id="cours">
+            <h2 id="a_cours">Méthodologie de français:</h2>
+            <ul>
+                <li><a class="w" href="non">Commentaire littéraire</a></li>
+                <li><a class="w" href="non">Dissertation</a></li>
+                <li><a class="w" href="">Lavomatique</a></li>
+            </ul>
+            <p>Voir aussi: </p><a class="w" href="">architecture</a>
+        </div>
+        <div id="a_obseques">
+            <script>
+                const plist = ["Pâtes", "Pasta", "Nuddelen", "Pasto", "Nudeln", "Makarona", "Makaron", "Makarna", "Macarão", "Tjestenina", "Těstoviny", "Tészta", "ζυμαρικά", "Massa", "макаронные изделия", "מאַקאַראָנען", "意大利面", "パスタ", "파스타", "mỳ ống", "ခေါက်ဆွဲ", "पास्ता", "معكرونة", "פסטה", "Taliya", "Baasto", "Semacam spageti", "Rimurapa"]
 
-          function o_show(element) {
-            element.disabled = true;
+                let checkedCount = 0;
 
-            const content = document.getElementById('o_pates');
-            const text = plist[patesIndex];
-            const onclick = (patesIndex + 1) === plist.length ? "": 'onclick="o_show(this)"';
+                function o_update(element) {
+                    element.disabled = true;
+                    checkedCount++;
+                    if (checkedCount >= document.querySelectorAll('input[type="checkbox"].o_element').length) {
+                        document.getElementById("o_content").innerHTML = '<h3>Félicitaions!</h3><br><a class="w" href=obsceques">Jouer au successeur AAA Obscèques II</a>'
+                    }
+                }
 
-            const newInput = `<li><label><input type="checkbox" ${onclick}> ${text}</label></li>`;
+                let patesIndex = 0;
 
-            content.insertAdjacentHTML('beforeend', newInput);
-            patesIndex++;
-          }
-        </script>
-        <h2>Obscèques</h2>
-        <ul>
-      <li><label><input type="checkbox"> Eau</label></li>
-      <li><label><input type="checkbox"> Salade verte</label></li>
-      <li><label><input type="checkbox"> Tomates</label></li>
-      <li><label><input type="checkbox"> Carottes</label></li>
-      <li><label><input type="checkbox"> Courgettes</label></li>
-      <li><label><input type="checkbox"> Oignons</label></li>
-      <li><label><input type="checkbox"> Riz</label></li>
-      <li><label><input type="checkbox"> Semoule</label></li>
-      <li><label><input type="checkbox"> Pomme de terre</label></li>
-      <li><label><input type="checkbox"> Pâte feuilletée</label></li>
-      <li><label><input type="checkbox"> Pain de mie complet</label></li>
-      <li><label><input type="checkbox"> Steaks hachés</label></li>
-      <li><label><input type="checkbox"> Escalopes</label></li>
-      <li><label><input type="checkbox"> Poissons en conserves</label></li>
-      <li><label><input type="checkbox"> Œufs</label></li>
-      <li><label><input type="checkbox"> Légumineuses (pois chiche, lentilles)</label></li>
-      <li><label><input type="checkbox"> Emmental râpé</label></li>
-      <li><label><input type="checkbox"> Yaourts nature</label></li>
-      <li><label><input type="checkbox"> Crème fraîche</label></li>
-      <li><label><input type="checkbox"> Beurre</label></li>
-      <li><label><input type="checkbox"> Lait</label></li>
-      <li><label><input type="checkbox"> Jus de fruits</label></li>
-      <div id="o_pates">
-        <li><label><input type="checkbox" onclick="o_show(this)"> Pâtes</label></li>
-      </div>
-      <li><label><input type="checkbox"> Cadavre</label></li>
-    </ul>
-      </div>
+                function o_show(element) {
+
+                    const content = document.getElementById('o_pates');
+                    const text = plist[patesIndex];
+                    const onclick = (patesIndex + 1) === plist.length ? 'onclick="o_update(this)"' : 'onclick="o_show(this)"';
+
+                    const newInput = `<li><label><input class="o_element" type="checkbox" ${onclick}> ${text}</label></li>`;
+
+                    content.insertAdjacentHTML('beforeend', newInput);
+                    patesIndex++;
+                    o_update(element);
+                }
+            </script>
+            <h2>Obscèques</h2>
+            <div id=o_content>
+                <ul id="o_checklist">
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Eau</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Salade verte</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Tomates</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Carottes</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Courgettes</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Oignons</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Riz</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Semoule</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Pomme de terre</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Pâte feuilletée</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Pain de mie complet</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Steaks hachés</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Escalopes</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Poissons en conserves</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Œufs</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Légumineuses (pois chiche, lentilles)</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Emmental râpé</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Yaourts nature</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Crème fraîche</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Beurre</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Lait</label></li>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Jus de fruits</label></li>
+                    <div id="o_pates">
+                        <li><label><input class="o_element" type="checkbox" onclick="o_show(this)"> Pâtes</label></li>
+                    </div>
+                    <li><label><input class="o_element" onclick="o_update(this)" type="checkbox"> Cadavre</label></li>
+
+                </ul>
+            </div>
+        </div>
     </template>
     <template id="t_404">
-      <h3>404 Pas vraiment trouvable</h3>
+        <h3>404 Pas vraiment trouvable</h3>
     </template>
-  </body>
+</body>
+
 </html>

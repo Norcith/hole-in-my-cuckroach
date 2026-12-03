@@ -129,6 +129,23 @@
         <p>Voir aussi: </p><a class="w" href="">architecture</a>
       </div>
       <div id="a_obseques">
+        <script>
+          let patesIndex = 0;
+          const plist = ["Pâtes","Pasta","Nuddelen","Pasto","Nudeln","Makarona","Makaron","Makarna","Macarão","Tjestenina","Těstoviny","Tészta","ζυμαρικά","Massa","макаронные изделия","מאַקאַראָנען","意大利面","パスタ","파스타","mỳ ống","ခေါက်ဆွဲ","पास्ता","معكرونة","פסטה","Taliya","Baasto","Semacam spageti","Rimurapa"]
+
+          function o_show(element) {
+            element.disabled = true;
+
+            const content = document.getElementById('o_pates');
+            const text = plist[patesIndex];
+            const onclick = (patesIndex + 1) === plist.length ? "": 'onclick="o_show(this)"';
+
+            const newInput = `<li><label><input type="checkbox" ${onclick}> ${text}</label></li>`;
+
+            content.insertAdjacentHTML('beforeend', newInput);
+            patesIndex++;
+          }
+        </script>
         <h2>Obscèques</h2>
         <ul>
       <li><label><input type="checkbox"> Eau</label></li>
@@ -137,7 +154,6 @@
       <li><label><input type="checkbox"> Carottes</label></li>
       <li><label><input type="checkbox"> Courgettes</label></li>
       <li><label><input type="checkbox"> Oignons</label></li>
-      <li><label><input type="checkbox"> Pâtes</label></li>
       <li><label><input type="checkbox"> Riz</label></li>
       <li><label><input type="checkbox"> Semoule</label></li>
       <li><label><input type="checkbox"> Pomme de terre</label></li>
@@ -154,6 +170,9 @@
       <li><label><input type="checkbox"> Beurre</label></li>
       <li><label><input type="checkbox"> Lait</label></li>
       <li><label><input type="checkbox"> Jus de fruits</label></li>
+      <div id="o_pates">
+        <li><label><input type="checkbox" onclick="o_show(this)"> Pâtes</label></li>
+      </div>
       <li><label><input type="checkbox"> Cadavre</label></li>
     </ul>
       </div>

@@ -12,7 +12,7 @@
     </style>
     <script>
         function updateLinks() {
-            area.querySelectorAll(".w").forEach(link => {
+            document.querySelectorAll(".w").forEach(link => {
                 link.addEventListener("click", event => {
                     event.preventDefault();
                     show(link.getAttribute("href"))
